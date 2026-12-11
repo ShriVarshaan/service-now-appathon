@@ -12,11 +12,11 @@ Legend: ✅ demo-ready · 🟡 works with caveats · ❌ not built yet
 - ✅ Application menu and modules
 
 ## Triage engine (Phase 1)
-- ❌ Keyword rules engine (departments, crisis phrases, distress, deadline cues, profile rules)
-- ❌ Claude API call with validation and Triage Log
-- ❌ Merge (StudentTriage.triage) with crisis safety floor
-- ❌ Before-insert business rule and priority mapping
-- ❌ Rules-only mode (llm.enabled = false)
+- ✅ Keyword rules engine (departments, crisis phrases, distress, deadline cues, profile rules)
+- 🟡 Claude API call with validation and Triage Log (built and fallback-tested; live call waits for the team credential)
+- ✅ Merge (StudentTriage.triage) with crisis safety floor
+- ✅ Before-insert business rule, priority mapping, read-only original words, parent auto-close
+- ✅ Rules-only mode (llm.enabled = false): all 5 brief sentences route correctly
 
 ## Routing and staff classic UI (Phase 2)
 - ❌ Decision table "Student Case Priority & SLA tier"
