@@ -19,14 +19,14 @@ Legend: ✅ demo-ready · 🟡 works with caveats · ❌ not built yet
 - ✅ Rules-only mode (llm.enabled = false): all 5 brief sentences route correctly
 
 ## Routing and staff classic UI (Phase 2)
-- ❌ Decision table "Student Case Priority & SLA tier"
-- ❌ Flow "Route Student Case" (parent → one child per department)
-- ❌ SLA definitions (P1 1h, P2 4h, P3 1 business day, P4 3 business days)
-- ❌ Notifications (new child, [CRISIS], student updates)
-- ❌ Parent auto-close when all children close
-- ❌ "Hand off to another department" action
-- ❌ Classic list and form with Passport section
-- ❌ ACLs (students see only their own data)
+- ✅ Decision table "Student Case Priority & SLA tier" (urgency + department + carer + international → priority, SLA tier)
+- ✅ Flow "Route Student Case" (parent → one child per department, with the passport copied)
+- ✅ SLA definitions (P1 1h, P2 4h, P3 1 business day, P4 3 business days); due date mirrored onto the case list
+- 🟡 Notifications (new child, [CRISIS], student updates): built; no email can be generated until Phase 3 adds demo users with addresses
+- ✅ Parent auto-close when all children close
+- ✅ "Hand off to another department" action
+- ✅ Classic list and form with Passport section, sibling cases, crisis highlighting
+- 🟡 ACLs (students see only their own data): written; impersonation test is in Phase 3, once demo users exist
 
 ## Seed data (Phase 3)
 - ❌ 4 personas with profiles

@@ -1,15 +1,16 @@
 # STATUS
 
-**Last updated:** 11 Dec 2026, 11:15 UK time
-**Current phase:** Phase 2: Routing and staff classic UI (Phase 1 complete)
+**Last updated:** 11 Dec 2026, 11:35 UK time
+**Current phase:** Phase 3: Seed data (Phase 2 complete)
 
 ## What's working now
 - Phase 0: app, 5 tables, 8 Departments + groups, roles, properties, menu.
 - Phase 1: triage engine. Rules-only mode routes all 5 brief sentences correctly (Aisha → Academic Support, Finance, Wellbeing, high). The Claude call is built and falls back safely; it isn't live yet (see blocker 1).
-- Backup: `backups/one-front-door-phase1.xml` (update set export).
+- Phase 2: routing. Aisha's case becomes 1 parent (Student Hub) + 3 children (Academic Support, Finance, Wellbeing), each P2 with a 4-hour SLA and the full passport. Hand-off, decision table, SLAs, classic form and ACLs are built.
+- Backup: `backups/one-front-door-phase2.xml` (update set export).
 
 ## Doing next
-- Phase 2: decision table, routing flow (parent → one child per department), SLAs, notifications, hand-off action, classic list/form, ACLs.
+- Phase 3: Fix Scripts for the 4 personas, 8 staff agents, the "Student Help" KB (~10 articles), ~15 past cases and intakes, and a Reset demo script. Then check emails and ACLs by impersonation.
 
 ## Blockers / questions for the team
 1. **Anthropic credential sys_id (needed for the Claude part of triage).** Please create *All → Connections & Credentials → Credentials → New → API Key Credentials*, name `Anthropic Triage`, paste the key, and post the record's sys_id in chat. Until then everything runs **rules-only** (`llm.enabled = false`). Nothing is blocked by this.

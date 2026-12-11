@@ -95,3 +95,71 @@ These need the `Anthropic Triage` credential sys_id from the team. When it arriv
 
 ### Backup
 - 11:10: published the app to update set "One Front Door" (162 items) and exported it as XML → `backups/one-front-door-phase1.xml` in this repo. It contains no credentials. The only `api_key` matches are the code that reads the credential at runtime.
+
+---
+
+## Phase 2: Routing and staff classic UI (11 Dec 2026, 11:15–11:35)
+
+### What was built
+- **Script Include `StudentRouting`**
+  - `routeParent(parentSysId)` creates one child case per department. Each child gets the passport fields copied, the department's assignment group, the department need, and a priority and SLA tier.
+  - It is idempotent: a department that already has a child is skipped.
+  - If the case is a crisis, Wellbeing is always added. If no department matches, the case goes to Student Hub.
+  - The parent goes to the Student Hub group.
+  - It posts a comment to the student: "We've passed your request to X, Y and Z. You won't need to explain it again…"
+  - On crisis it sets P1 and adds a work note.
+- **Decision table "Student Case Priority & SLA tier"**, inputs: urgency, department, carer, international.
+  - crisis → P1/crisis
+  - high → P2/priority
+  - medium + carer → P2/priority
+  - medium → P3/standard
+  - low/default → P4/standard
+
+  `priorityFor` falls back to the same mapping in code if the table is unavailable. Screenshot: `screenshots/decision-table.jpg`.
+- **Flow "Route Student Case"**: trigger is Student Case created where Parent is empty. It runs the custom action "Route Student Case" (a Script step that calls `routeParent`). Screenshot: `screenshots/route-flow.jpg`.
+- **SLAs** on child cases:
+  - P1: 1 hour
+  - P2: 4 hours
+  - P3: 1 business day
+  - P4: 3 business days
+
+  Business days use the "8-5 weekdays excluding holidays" schedule. A business rule on task_sla copies the due time and the made/breached state onto the case, so the list shows them.
+- **Notifications**
+  - "New case for your team": sent to the assignment group.
+  - "[CRISIS] Wellbeing alert": high importance.
+  - "Update for the student": sent on a new comment or state change, not when the student made the change. Its mail script writes the student's chosen contact preference into the email.
+- **Classic UI**
+  - Form sections: main, Passport, Hand off, Activity.
+  - List columns include urgency, sentiment, SLA due and made SLA.
+  - Related lists: child cases, sibling cases (a new relationship) and SLAs.
+  - Crisis and high urgency are colour-highlighted.
+- **UI Action "Hand off to another department"**: creates a new sibling child with the passport, adds work notes to both cases and tells the student.
+- **ACLs**: 38 records (see ARCHITECTURE.md → Security).
+
+### Test results
+The flow was tested end to end by inserting a parent case with only Aisha's sentence. That is what the classic UI does when a staff member creates a case. Result:
+```
+parent SC0001013 → Student Hub, high, rules
+SC0001014 Academic Support → Academic Support  P2 priority passport:true sla_due 15:30
+SC0001015 Finance          → Finance Office    P2 priority passport:true sla_due 15:30
+SC0001016 Wellbeing        → Wellbeing Service P2 priority passport:true sla_due 15:30
+```
+Rules-only mode is what ran here (`llm.enabled = false`), so rules-only routing is confirmed.
+
+**Hand-off:** I handed the Finance child off to Careers with a reason. That created SC0001019 for the Careers Service with P2. The from-case got a work note, and the student got a comment saying Careers is now helping.
+
+**Decision table:** queried directly with medium + carer (P2/priority), low (P4/standard) and crisis (P1/crisis). `priorityFor` reports `source: decision_table`.
+
+All test cases were deleted afterwards (12 cases plus their task SLAs; everything I had created).
+
+### Not yet verified
+- **Emails.** The test cases had no student, and the groups have no members yet, so no email could be generated. This will be verified in Phase 3 with demo users (@example.com addresses; SMTP is active on this instance).
+- **ACLs by impersonation.** This will be done in Phase 3.
+
+### Problems and fixes
+- In app scope, `DecisionTableAPI.getDecision()` returns a result whose `result_elements` is falsy, so the lookup always fell back to the code mapping. Fixed by checking only `if (res)`.
+- Decision Builder's UI wouldn't save cells beyond row 1, so the rows were created by script (sys_decision_question and sys_decision_multi_result).
+- The flow's first inline script (`fd_data.trigger.current.getUniqueValue()`) didn't save, and the flow ran with an empty input. Calling the action directly through FlowAPI proved the action itself worked. Re-entering the inline script as `'' + fd_data.trigger.current.sys_id` fixed it.
+
+### Backup
+- 11:32: published the app to update set "One Front Door" v1.0.2 (302 updates, including the flow, the action, the decision table, SLAs and notifications). Exported it to `backups/one-front-door-phase2.xml`. Checked for secrets: the only `api_key` matches are the code that reads the credential.
