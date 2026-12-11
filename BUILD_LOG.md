@@ -85,8 +85,21 @@ Extra checks for false positives: "Where can I get a new student card" → Stude
 
 **Business rule test:** I inserted a case with only `description` = Aisha's sentence. It got SC0001003, high, P2, negative, distress 5, method rules, 3 departments involved, and contact preference "Portal". Changing `original_description` afterwards was reverted. Closing the only child closed the parent and posted 1 comment. I deleted the test records afterwards.
 
-### Claude (LLM) tests: NOT RUN YET
-These need the `Anthropic Triage` credential sys_id from the team. When it arrives: set `x_cdltd_frontdoor.llm.credential_sys_id`, set `llm.enabled = true`, re-run the five sentences (5 calls, about $0.0015) and paste the results here.
+### Claude (LLM) tests: run 11 Dec 11:46 UK, model claude-haiku-5-5, from Background Scripts (scope x_cdltd_frontdoor)
+The team created the `Anthropic Triage` API Key Credential. `llm.credential_sys_id` now points to it and `llm.enabled` = true. I didn't handle the key. A second Claude session on this repo ran these tests: 5 calls, HTTP 200, about 640 input and 120–560 output tokens each.
+```
+Aisha: [Academic Support, Finance, Wellbeing] high/P2 negative d6 crisis:false llm+rules 3695ms
+Priya: [IT, International Student Support] low/P4 neutral d2 crisis:false llm+rules 1354ms
+Tom: [Wellbeing, Academic Support] medium/P3 negative d6 crisis:false llm+rules 2334ms
+Sam: [Careers] low/P4 neutral d1 crisis:false llm+rules 1197ms
+Crisis: [Wellbeing] crisis/P1 negative d8 crisis:true llm+rules 2172ms
+```
+All 5 give the same departments and urgency as the rules-only baseline, and the crisis case keeps `crisis_flag = true`. Aisha's needs from Claude:
+- Academic Support: an extension or revised plan for the dissertation, because of family illness
+- Finance: urgent advice on this month's unpaid rent, including hardship funds and payment options
+- Wellbeing: someone to talk to about the stress of a parent's illness alongside academic and money pressures
+
+Tom said "don't want to call anyone", and Claude offered only routes that aren't phone calls.
 
 ### Decisions
 - Thresholds: urgency is medium if distress ≥ 4, or if distress ≥ 2 with Finance, Academic, Wellbeing or Accommodation involved. It is high on any deadline cue or distress ≥ 7.
@@ -166,7 +179,7 @@ All test cases were deleted afterwards (12 cases plus their task SLAs; everythin
 
 ---
 
-## Phase 3: Seed data (11 Dec 2026, 11:40–11:52), kept lean because of the 14:30 deadline
+## Phase 3: Seed data (11 Dec 2026, 11:35–11:40), kept lean because of the 14:30 deadline
 
 ### What was built
 - **Fix Script "OFD Seed demo data"** (app scope; source in `scripts/seed-demo-data.js`, idempotent). It never calls the Claude API.
@@ -195,3 +208,32 @@ All test cases were deleted afterwards (12 cases plus their task SLAs; everythin
   wendy.wellbeing: profiles 4  intakes 25  cases 13 (agent sees all)
   ```
 - The KB articles first landed in draft because the KB workflow overrode `published`. I fixed that by updating them with `setWorkflow(false)`, and the seed script now does this too.
+
+---
+
+## Phase 4: Student portal /frontdoor (11 Dec 2026, 11:40–11:50)
+
+### What was built
+- **Service Portal "One Front Door"** at `/frontdoor`. No theme; its own accessible CSS lives on each page.
+- **4 pages and 5 widgets**, all in app scope:
+  - `fd_home` → **FD Intake**: one text box. "Here's what we understood" shows the summary, the teams and each team's need, how soon, up to 2 Student Help articles with "That solved it", an optional "what I've tried" box, then "Send to N teams" and a confirmation with the reference number and contact preference.
+  - **Crisis panel**: shown at once if crisis is detected. It lists 999, Samaritans 116 123, NHS 111 and the university numbers (TEAM TO VERIFY), and the case is created straight away for Wellbeing (P1, 1-hour SLA).
+  - `fd_requests` → **FD My Requests**: cards with a status ("With 3 teams", "1 of 3 teams done", "Resolved") and a chip for each team.
+  - `fd_request` → **FD Request Detail**: what you told us, who's helping (with friendly "we aim to respond by today at 15:43" times), a timeline from parent and child comments, and a reply box. A reply goes to every open team and is shown once.
+  - `fd_profile` → **FD Profile**: contact preference, circumstances and notes.
+  - **FD Nav**: skip link, `aria-current` and the signed-in name.
+- **Accessibility**: real labels on every field, focus moved to the new heading at each step, `role="alert"` on the crisis panel and errors, `role="status"` for "Sent/Saved", visible focus outlines, and colour contrast of at least 4.5:1. The layout is responsive, with full-width buttons under 600px.
+- **Claude from the portal**: students' sessions can't read the credential. Live test: "Credential not found", with a fallback to rules. So the portal now queues the event `x_cdltd_frontdoor.intake.triage`. The **Script Action "OFD Triage intake"** runs `StudentTriage.triage()` as system and stores the result on the intake. The page polls every second. After 14 seconds it falls back to rules, so the student is never stuck. With `llm.enabled = false` the portal triages synchronously with rules.
+
+### Test results (impersonating the demo students)
+- **Aisha** (rules mode, before the Claude change): her sentence gave Academic Support, Finance and Wellbeing, high, and the hardship fund article. Send created SC0001033. The flow made 3 children within about a second, all P2 with "respond by today at 15:43". A reply was posted to 3 children and shown once in the timeline.
+- **Crisis** ("I don't feel safe and I can't cope anymore"): the crisis panel appeared immediately and SC0001037 was created at P1. Child SC0001038 went to Wellbeing at P1/crisis with a 1-hour SLA. The `[CRISIS]` email went to wendy.wellbeing@example.com, and the work note "Crisis signals detected at intake…" was added.
+- **Priya**, KB deflection: "How many hours can I work part time on my student visa?" gave International Student Support plus the "Working in the UK on a Student visa" article. "That solved it" set the intake outcome to `solved_by_kb`, and no case was created.
+- **Sam**, live Claude through the portal: the result came back in about 4 seconds as `llm+rules`. Claude's summary was shown, and the Careers need read "A CV review that can be done online or as an evening or remote appointment, since the student works nights". This was SC0001039, P4, due in 3 business days. Screenshot: `screenshots/portal-request-detail.jpg`.
+- **ACLs**: the request detail checks `student == me`; another student's sys_id shows "Request not found". Widget server scripts use GlideRecord, with ownership checks on every input.
+
+### Changes from the brief
+- 4 pages, not 6. Intake, "what we understood", crisis and confirmation are steps of one page (`fd_home`). This is faster to use, keeps the state, and avoids a page reload between steps.
+
+### Backup
+- 11:48: published update set v1.0.4 (355 updates, including the portal, widgets, Script Action and KB) and exported it to `backups/one-front-door-phase4.xml`. Secret scan: only the code that reads the credential matches. The credential's sys_id, held in a property value, was replaced with `REDACTED-set-on-instance` in the exported file.

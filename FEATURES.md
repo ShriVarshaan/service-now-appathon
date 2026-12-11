@@ -13,7 +13,7 @@ Legend: ✅ demo-ready · 🟡 works with caveats · ❌ not built yet
 
 ## Triage engine (Phase 1)
 - ✅ Keyword rules engine (departments, crisis phrases, distress, deadline cues, profile rules)
-- 🟡 Claude API call with validation and Triage Log (built and fallback-tested; live call waits for the team credential)
+- ✅ Claude API call with validation and Triage Log (live on Haiku; all 5 brief sentences pass)
 - ✅ Merge (StudentTriage.triage) with crisis safety floor
 - ✅ Before-insert business rule, priority mapping, read-only original words, parent auto-close
 - ✅ Rules-only mode (llm.enabled = false): all 5 brief sentences route correctly
@@ -36,14 +36,15 @@ Legend: ✅ demo-ready · 🟡 works with caveats · ❌ not built yet
 - ✅ Reset demo Fix Script
 
 ## Student portal /frontdoor (Phase 4)
-- ❌ Home / intake
-- ❌ "Here's what we understood" with KB deflection
-- ❌ Crisis panel
-- ❌ Confirmation
-- ❌ My Requests
-- ❌ Request detail with timeline and reply
-- ❌ My profile
-- ❌ Mobile and keyboard accessible
+- ✅ Home / intake (one text box)
+- ✅ "Here's what we understood" with KB deflection ("That solved it")
+- ✅ Crisis panel (immediate, case auto-created for Wellbeing P1)
+- ✅ Confirmation with reference and contact preference
+- ✅ My Requests
+- ✅ Request detail with timeline and reply
+- ✅ My profile
+- ✅ Keyboard and screen-reader friendly, responsive
+- ✅ Claude triage from the portal (system-context Script Action, falls back to rules)
 
 ## Demo hardening (Phase 5)
 - ❌ Demo script run 3× (once rules-only)
