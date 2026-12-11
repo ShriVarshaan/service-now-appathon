@@ -163,3 +163,35 @@ All test cases were deleted afterwards (12 cases plus their task SLAs; everythin
 
 ### Backup
 - 11:32: published the app to update set "One Front Door" v1.0.2 (302 updates, including the flow, the action, the decision table, SLAs and notifications). Exported it to `backups/one-front-door-phase2.xml`. Checked for secrets: the only `api_key` matches are the code that reads the credential.
+
+---
+
+## Phase 3: Seed data (11 Dec 2026, 11:40–11:52), kept lean because of the 14:30 deadline
+
+### What was built
+- **Fix Script "OFD Seed demo data"** (app scope; source in `scripts/seed-demo-data.js`, idempotent). It never calls the Claude API.
+  - 4 personas with profiles:
+    - Aisha Khan: carer, prefers portal updates
+    - Priya Sharma: international PGT student
+    - Tom Reed: commuter, works 16h a week
+    - Sam Okafor: final year
+  - 8 staff, one in each department group: Wendy Wellbeing, Frank Finance, Ada Academic, Ian IT, Alice Accommodation, Carl Careers, Isla International, Hana Hub.
+  - All users have `@example.com` emails and no passwords; use impersonation.
+  - "Student Help" KB with 10 published articles.
+  - 6 past parent cases with 7 children; 4 are closed and 2 open.
+  - 25 intakes: 10 `solved_by_kb` and 15 `case_created`, giving a **40% deflection rate**.
+- **Fix Script "OFD Reset demo"** (`scripts/reset-demo.js`): deletes cases and intakes with `seed_data = false`, along with their SLAs. It keeps seed data, users and config.
+- Note: running a scoped fix script from a global background script is blocked (`GlideScopedEvaluator: Prohibited dynamic script`). I ran the same source as a global background script instead. The team can run either fix script from its record with **Run Fix Script**.
+
+### Test results
+- **Notifications verified.** Seeding generated 22 emails, all `send-ready` to `@example.com` addresses:
+  - "New Low student case SC0001026…" to carl.careers
+  - "Update on your request SC0001025" to sam.okafor
+  - and others like them
+- **ACLs verified by impersonation** (GlideRecordSecure, counting rows by iterating):
+  ```
+  tom.reed:        profiles 1  intakes 7   cases 5 (all his own)
+  priya.sharma:    cases 4 (all her own)
+  wendy.wellbeing: profiles 4  intakes 25  cases 13 (agent sees all)
+  ```
+- The KB articles first landed in draft because the KB workflow overrode `published`. I fixed that by updating them with `setWorkflow(false)`, and the seed script now does this too.

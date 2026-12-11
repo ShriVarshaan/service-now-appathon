@@ -22,18 +22,18 @@ Legend: ✅ demo-ready · 🟡 works with caveats · ❌ not built yet
 - ✅ Decision table "Student Case Priority & SLA tier" (urgency + department + carer + international → priority, SLA tier)
 - ✅ Flow "Route Student Case" (parent → one child per department, with the passport copied)
 - ✅ SLA definitions (P1 1h, P2 4h, P3 1 business day, P4 3 business days); due date mirrored onto the case list
-- 🟡 Notifications (new child, [CRISIS], student updates): built; no email can be generated until Phase 3 adds demo users with addresses
+- ✅ Notifications (new child, [CRISIS], student updates): verified, emails generated to @example.com
 - ✅ Parent auto-close when all children close
 - ✅ "Hand off to another department" action
 - ✅ Classic list and form with Passport section, sibling cases, crisis highlighting
-- 🟡 ACLs (students see only their own data): written; impersonation test is in Phase 3, once demo users exist
+- ✅ ACLs (students see only their own data): verified by impersonation
 
 ## Seed data (Phase 3)
-- ❌ 4 personas with profiles
-- ❌ 8 staff agents
-- ❌ "Student Help" KB, ~10 articles
-- ❌ ~15 past cases, intakes for deflection rate
-- ❌ Reset demo script
+- ✅ 4 personas with profiles
+- ✅ 8 staff agents (one per group)
+- ✅ "Student Help" KB, 10 articles
+- ✅ 6 past cases (13 records) and 25 intakes (40% deflection)
+- ✅ Reset demo Fix Script
 
 ## Student portal /frontdoor (Phase 4)
 - ❌ Home / intake
