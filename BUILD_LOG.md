@@ -261,3 +261,45 @@ I ran Fix Script **OFD Reset demo** from its form (Run Fix Script → Proceed) i
 ### Deliverables
 - `DEMO_RUNBOOK.md`: URLs, personas, a 10-minute pre-flight, a 5-minute script, and a failure/recovery table.
 - Final backup: update set v1.0.5, 365 updates, exported to `backups/one-front-door-final.xml`. The secret scan is clean, and the credential's sys_id is redacted.
+
+---
+
+## Stretch: Phase 7 Virtual Agent (blocked) and Phase 6 Staff view (11 Dec 2026, 12:00–12:10)
+
+The user asked me to start Phase 7 or 6. Phase 8 (dashboard) belongs to another agent.
+
+### Phase 7: Virtual Agent topic (blocked by licensing)
+- **Feasibility check.** The VA web client (`sn_va_web_client_app_embed.do`) loads, and Virtual Agent Designer (`$conversation-builder.do`) opens. But `com.glide.cs.chatbot` (full VA) is **inactive**; only `com.glide.cs.chatbot.lite` is active.
+- **Result.** Clicking **Create** for a new topic returns *"Upgrade required: Please upgrade to access all features"*. The brief forbids activating plugins, so I stopped here and didn't attempt any workaround.
+- **Built anyway, ready for when VA is licensed:**
+  - Script Include **`x_cdltd_frontdoor.FrontDoorChat`** (source in `scripts/FrontDoorChat.js`).
+  - Methods: `preview(text)` triages and records an intake with `channel=virtual_agent`; `submit(intake, tried)` creates the case exactly as the portal does and is idempotent; `solved(intake)`.
+  - Crisis messages create the case at once and return the plain-text crisis contacts.
+  - Tested as admin: "can't pay rent + coursework overdue" went to Finance + Academic Support with a Claude summary. It created SC0001049 with priority 2, and calling submit again returned the same case.
+  - A topic needs only 3 nodes: text input → script `preview` → choice "Send to teams" → script `submit`.
+
+### Phase 6: Staff view, as Service Portal pages (not a Workspace)
+Workspace Builder (`/now/build/workspaces`) renders blank and `/home` says "Workspace Not Found", so I used the proven Service Portal pipeline instead.
+
+**New portal `/fdstaff`**, with 2 pages restricted to `x_cdltd_frontdoor.student_support_agent` (students get a 404). There's also an app menu link: One Front Door → **Staff portal**.
+
+**`fd_staff_queue` widget (team queue):**
+- Tiles: open, crisis, past SLA, not yet picked up.
+- Tabs: "My team's cases" / "Assigned to me".
+- Sorted crisis first, then by priority and age. Shows the need written for that team, the SLA due time and % used. Crisis rows are red, with a ⚠ icon and label.
+- Admin with no department group sees all teams.
+
+**`fd_staff_case` widget (case page):**
+- **Passport**: the student's own words, the team's need, summary, what they've already tried, urgency/sentiment/distress, contact preference, and hand-off origin.
+- Reply to student, add work note, **Assign to me**, **Hand off with passport** (reuses `StudentRouting.handoff`), and **Mark our part done**.
+- Sidebar: SLA list, other teams on the request, and student profile.
+- Timeline of comments and work notes.
+
+**Problems fixed:**
+- *Assign to me* and *Mark done* silently failed for staff, because the task-level ACLs block `assigned_to` and `state` through GlideRecordSecure. After a reply, the "staff reply starts work" rule then forced the case back to Work in Progress.
+- Fix: both actions check that the user is a member of the case's assignment group (`onTeam()`), then update with a plain GlideRecord. No ACLs were loosened.
+
+**Tests:**
+- frank.finance: the queue showed 2 Finance cases (P2 first). On SC0001050 I assigned it to Frank (→ WIP) and replied (response SLA completed). I handed off to Careers with a reason, which created SC0001052; the passport was copied and the student was told.
+- carl.careers: his queue shows **only** SC0001052, with "Handed off by Finance: …". *Mark our part done* → Closed Complete.
+- aisha.khan (student) on `/fdstaff` gets a 404 "Not Found" (page role).

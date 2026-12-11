@@ -5,7 +5,8 @@
 | What | URL |
 |---|---|
 | Student portal | https://nowlearning-nlinst04904428-2zudc-0001.lab.service-now.com/frontdoor |
-| Staff: my team's cases | All → **One Front Door → My Group's Cases** (classic UI) |
+| Staff portal (recommended for the demo) | https://nowlearning-nlinst04904428-2zudc-0001.lab.service-now.com/fdstaff (or All → One Front Door → Staff portal) |
+| Staff: classic UI | All → **One Front Door → My Group's Cases** |
 | Staff: crisis cases | All → One Front Door → Crisis Cases |
 | Metrics | All → One Front Door → Intakes (group by Outcome) and Triage Log |
 
@@ -37,8 +38,8 @@ No passwords are needed: log in as admin and **impersonate** the demo users (use
    - "Soon: within a few hours" (deadline cue)
    - the hardship fund article (self-service)
 4. Add "I emailed my supervisor last week" in *Anything you've already tried?*, then click **Send to 3 teams**. The page says "Done. You only had to tell us once." Click **Track this request**: 3 teams are shown, each with a response time.
-5. **Staff view (Frank).** Impersonate frank.finance → One Front Door → My Group's Cases → open the Finance case. Show the **Passport** tab: the student's own words, Claude's summary, the need, sentiment and distress, and the carer flag and contact preference from her profile. Show the **SLA** related list and the **sibling cases** (Academic Support and Wellbeing). Nobody re-asks.
-6. **Hand off.** On the Hand off tab, choose *Careers* and add a reason, then click **Hand off to another department**. A new Careers case is created with the passport, and the student is told.
+5. **Staff view (Frank).** Impersonate frank.finance → open `/fdstaff` (or the classic UI: My Group's Cases) → open the Finance case. Show the **Passport** tab: the student's own words, Claude's summary, the need, sentiment and distress, and the carer flag and contact preference from her profile. Show the **SLA** related list and the **sibling cases** (Academic Support and Wellbeing). Nobody re-asks.
+6. **Hand off.** In `/fdstaff`, choose *Careers* under *Hand off to another team*, add a reason and click **Hand off with passport** (classic UI: Hand off tab → **Hand off to another department**). Optionally impersonate carl.careers: his queue shows the new case with Finance's reason. A new Careers case is created with the passport, and the student is told.
 7. **Back to Aisha.** Refresh the request: Careers now appears, and the timeline shows "Another team, Careers, is now helping…".
 8. **Crisis (non-graphic).** As any student, type: `I don't feel safe and I can't cope anymore`. The emergency contacts (999, Samaritans 116 123, NHS 111) appear **immediately**, and a P1 case goes to Wellbeing with a 1-hour SLA. As wendy.wellbeing, open Crisis Cases: it's highlighted red. Post an *Additional comment*. The student sees it under "Wellbeing" in the portal, and the case moves to Work in Progress.
 9. **Deflection (optional).** As priya.sharma, ask `How many hours can I work part time on my student visa?` and click **That solved it**. The intake is recorded as solved by KB (the seed baseline is a 40% deflection rate).

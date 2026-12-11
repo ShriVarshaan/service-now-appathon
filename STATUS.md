@@ -1,6 +1,6 @@
 # STATUS
 
-**Last updated:** 11 Dec 2026, 12:02 UK time
+**Last updated:** 11 Dec 2026, 12:10 UK time
 **Current phase:** Phases 0–5 complete: **demo-ready**. See DEMO_RUNBOOK.md. **Deadline 14:30**: stretch phases 6–10 are dropped.
 
 ## What's working now
@@ -13,7 +13,7 @@
 - Backup: `backups/one-front-door-final.xml` (update set export).
 
 ## Doing next
-- Stretch, user-approved 12:00: **Phase 7 Virtual Agent topic** (in progress; VA Designer and the web chat client both work, and the full `com.glide.cs.chatbot` plugin stays inactive). Phase 6 next if time allows: Workspace Builder doesn't load here, so the fallback is staff Service Portal pages. **Phase 8 dashboard is owned by another agent.** Build hard stop is 13:45, followed by reset, backup and commit.
+- Stretch: **Phase 6 done** as the staff portal `/fdstaff`. **Phase 7 blocked** (VA topic creation needs the full Virtual Agent licence). Phase 8 dashboard is owned by another agent. Next: Phase 10 survey if time allows. Build hard stop 13:45, then reset, backup and commit.
 
 ## Blockers / questions for the team
 1. ~~Anthropic credential~~: done (the team created it at about 11:45, and Claude triage is live).
