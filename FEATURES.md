@@ -3,13 +3,13 @@
 Legend: ✅ demo-ready · 🟡 works with caveats · ❌ not built yet
 
 ## Foundation (Phase 0)
-- ❌ Scoped app "One Front Door"
-- ❌ Student Case table (extends Task, SC numbers, passport fields)
-- ❌ Student Profile, Department, Intake, Triage Log tables
-- ❌ 8 Departments linked to 8 assignment groups
-- ❌ Roles: student_support_agent, student_support_admin
-- ❌ App properties (llm.*, crisis.contacts_html)
-- ❌ Application menu and modules
+- ✅ Scoped app "One Front Door" (scope x_cdltd_frontdoor)
+- ✅ Student Case table (extends Task, SC numbers, passport fields)
+- ✅ Student Profile, Department, Intake, Triage Log tables
+- ✅ 8 Departments linked to 8 assignment groups, with keyword lists
+- ✅ Roles: student_support_agent, student_support_admin
+- ✅ App properties (llm.*, crisis.contacts_html)
+- ✅ Application menu and modules
 
 ## Triage engine (Phase 1)
 - ❌ Keyword rules engine (departments, crisis phrases, distress, deadline cues, profile rules)
