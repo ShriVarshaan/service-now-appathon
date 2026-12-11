@@ -14,3 +14,14 @@ Seed baseline (11 Dec 2026), from `x_cdltd_frontdoor_intake`:
 | Claude tokens per triage | about 640 in / 120–560 out (Haiku) | Triage Log input_tokens / output_tokens |
 
 Live numbers: All → One Front Door → Intakes (group by Outcome) and Triage Log.
+
+## Student satisfaction (Phase 10, 12:25)
+| Metric | Value | Source |
+|---|---|---|
+| Average rating | 4.0 / 5 (3 responses, **all demo seed data**) | `csat_rating` on closed requests; Impact Dashboard |
+| Happy or very happy (4–5) | 67% (2 of 3) | same |
+| "Only had to tell us once" | 67% (2 of 3; Sam's seed rating says they had to repeat themselves) | `csat_repeated` |
+| Response rate | 75% (3 of 4 closed requests) | ratings ÷ closed parent requests |
+
+Aisha's closed request is left unrated so the live demo adds the 4th response.
+

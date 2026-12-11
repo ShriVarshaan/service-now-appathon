@@ -8,7 +8,7 @@
 | Staff portal (recommended for the demo) | https://nowlearning-nlinst04904428-2zudc-0001.lab.service-now.com/fdstaff (or All → One Front Door → Staff portal) |
 | Staff: classic UI | All → **One Front Door → My Group's Cases** |
 | Staff: crisis cases | All → One Front Door → Crisis Cases |
-| Metrics | All → One Front Door → Intakes (group by Outcome) and Triage Log |
+| Impact dashboard | All → One Front Door → **Impact Dashboard** (`/x_cdltd_frontdoor_impact.do`) |
 
 No passwords are needed: log in as admin and **impersonate** the demo users (user menu → Impersonate user).
 
@@ -43,7 +43,13 @@ No passwords are needed: log in as admin and **impersonate** the demo users (use
 7. **Back to Aisha.** Refresh the request: Careers now appears, and the timeline shows "Another team, Careers, is now helping…".
 8. **Crisis (non-graphic).** As any student, type: `I don't feel safe and I can't cope anymore`. The emergency contacts (999, Samaritans 116 123, NHS 111) appear **immediately**, and a P1 case goes to Wellbeing with a 1-hour SLA. As wendy.wellbeing, open Crisis Cases: it's highlighted red. Post an *Additional comment*. The student sees it under "Wellbeing" in the portal, and the case moves to Work in Progress.
 9. **Deflection (optional).** As priya.sharma, ask `How many hours can I work part time on my student visa?` and click **That solved it**. The intake is recorded as solved by KB (the seed baseline is a 40% deflection rate).
-10. **Close.** Show METRICS.md or the Intakes list grouped by outcome, and the Triage Log (latency, tokens, about $0.0003 per message).
+10. **Feedback (30s).** As aisha.khan, open My requests → **SC0001027** (Resolved). Under "How did we do?", pick a rating, answer "Did you have to explain your situation again?" and click **Send feedback**.
+11. **Close: the impact dashboard.** As admin or any staff user: All → One Front Door → **Impact Dashboard**. Show:
+    - messages solved by a help article
+    - team cases from one message, with **0 repeats**
+    - SLAs and crisis cases
+    - Claude latency and cost per message
+    - **Student satisfaction**: refresh after Aisha's rating and it moves from 3 to 4 responses
 
 ## If something goes wrong
 | Symptom | Likely cause | Recovery |

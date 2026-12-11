@@ -162,6 +162,21 @@
     });
     log.push('intakes 10 solved + ' + n + ' cases');
   }
+  // Phase 10: demo satisfaction ratings on closed seed requests (Aisha's closed request is left
+  // unrated on purpose so the presenter can rate it live). Only fills ratings that are empty.
+  var csat = { 'priya.sharma': [5, false, 'Got a clear answer about my visa hours the same day.'],
+               'tom.reed': [4, false, 'Sorted, though it took a couple of days.'],
+               'sam.okafor': [3, true, 'Careers asked me to explain my night shifts again.'] };
+  var cr = new GlideRecord('x_cdltd_frontdoor_student_case');
+  cr.addQuery('seed_data', true); cr.addNullQuery('parent'); cr.addQuery('active', false); cr.addNullQuery('csat_rating'); cr.query();
+  var rated = 0;
+  while (cr.next()) {
+    var v = csat[cr.student.user_name + ''];
+    if (!v) continue;
+    cr.setValue('csat_rating', v[0]); cr.setValue('csat_repeated', v[1]); cr.setValue('csat_comment', v[2]);
+    cr.setValue('csat_submitted', new GlideDateTime()); cr.setWorkflow(false); cr.update(); rated++;
+  }
+  if (rated) log.push('csat ' + rated);
   gs.info('OFD seed: ' + (log.join('; ') || 'nothing to do'));
   return log;
 })();

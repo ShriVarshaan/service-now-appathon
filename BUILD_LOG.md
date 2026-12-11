@@ -305,3 +305,43 @@ Workspace Builder (`/now/build/workspaces`) renders blank and `/home` says "Work
 - aisha.khan (student) on `/fdstaff` gets a 404 "Not Found" (page role).
 
 **Backup:** update set v1.0.6, 384 updates, exported to `backups/one-front-door-final.xml` (it replaces v1.0.5). The credential sys_id is redacted and the secret scan is clean. Two stale Publish dialogs left empty "in progress" update sets, which I set to *Ignore*. A fresh dialog published fine.
+
+---
+
+## Phase 8: Impact dashboard (verified and finished, 11 Dec 2026, 12:16–12:25)
+
+Another agent built this in commit `7fdddb5`. `scripts/impact-dashboard.js` is an idempotent installer for Script Include `ImpactMetrics`, UI page `x_cdltd_frontdoor_impact.do`, and module One Front Door → **Impact Dashboard** (agent role). The user then asked me to finish Phases 8 and 10.
+
+- **Verified on the instance.**
+  - All 3 records exist, and the page renders live data as admin and as frank.finance (agent role).
+  - Figures at 12:16: 26 messages, 38% solved by a help article, 9 team cases from 7 requests, 0 repeats, 100% SLAs not breached, 10 of 13 Claude calls answered, average 2.2 s, $0.00024 per message.
+- **Added a "Student satisfaction" section** (Phase 10 results), applied to both the installer file and the live script include. The generated SI is byte-identical: 9,808 characters on both sides.
+  - Tiles: average rating, % happy (4–5), % "only had to tell us once", and response rate (ratings ÷ closed requests). Each count notes how many responses are demo seed data.
+  - Bar chart: ratings 5 to 1.
+  - Empty state: "No feedback yet".
+- **Chart fix.** Rows with a count of 0 drew a 2% stub bar that read as a nonzero value. They now draw no bar.
+
+## Phase 10: Satisfaction survey (11 Dec 2026, 12:15–12:25)
+
+I didn't use the Survey/Assessment plugin, so no plugin activation was needed. Feedback is stored on the student's request (the parent case).
+
+- **New fields** on `x_cdltd_frontdoor_student_case`, all in app scope:
+  - `csat_rating` (integer 1–5)
+  - `csat_repeated` (boolean, "had to repeat their story", which measures the core promise)
+  - `csat_comment` (1000 characters)
+  - `csat_submitted` (date/time)
+- **New widget `fd_feedback`**, in its own container below the request on page `fd_request`. The core `fd_request` widget is untouched.
+  - **When it shows:** only to the request's own student, and only once every team is done (the request is inactive). A child case id resolves to its parent.
+  - **What it asks:**
+    - "How happy are you…": native radio buttons 1–5, each with a text label.
+    - "Did you have to explain your situation again…": No / Yes.
+    - An optional comment.
+  - **On send:** it shows a thank-you, the rating can only be given once, and the update runs with `setWorkflow(false)` so no notifications fire.
+- **Demo data.** Ratings on the 3 closed seed requests: Priya 5, Tom 4, Sam 3 (Sam: "had to repeat", which keeps the metric honest). **Aisha's closed SC0001027 is left unrated on purpose so the presenter can rate it live.** The same block is in `scripts/seed-demo-data.js` and in Fix Script *OFD Seed demo data*. It only fills empty ratings. *OFD Reset demo* doesn't touch seed records, so the ratings survive a reset.
+
+**Tests:**
+- **aisha.khan, SC0001027 (resolved):** the form shows, matching the request card's width. I chose 4, No, and a comment, then clicked Send. The thank-you showed "4 out of 5", and the values were stored correctly. I then cleared the test rating, and the widget shows the form again.
+- **aisha.khan, SC0001046 (open, with 2 teams):** no form.
+- **Dashboard:** average 4.0 / 5, 67% happy, 67% only told us once, 75% response rate (3 of 4 closed). All responses are marked as demo seed data.
+
+**Backup:** update set v1.0.7, 397 updates, exported to `backups/one-front-door-final.xml`. It includes the Phase 6, 8 and 10 records. The credential sys_id is redacted and the secret scan is clean.

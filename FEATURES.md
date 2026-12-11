@@ -56,6 +56,6 @@ Legend: ✅ demo-ready · 🟡 works with caveats · ❌ not built yet
 ## Stretch
 - ✅ Phase 6: Staff view as **Service Portal pages at `/fdstaff`** (queue + case passport, reply, assign, hand-off, close). Not a UI Builder Workspace, because Workspace Builder doesn't load on this instance.
 - ⛔ Phase 7: Virtual Agent topic is **blocked**: "Upgrade required" (only VA lite is active, and plugins can't be activated). Its back end `FrontDoorChat` is built and tested.
-- 🔄 Phase 8: Impact dashboard (owned by another agent)
+- ✅ Phase 8: Impact dashboard at One Front Door → Impact Dashboard (deflection, routing, SLAs, crisis, Claude cost, **student satisfaction**)
 - ❌ Phase 9: NLU experiment
-- ❌ Phase 10: Satisfaction survey
+- ✅ Phase 10: Satisfaction survey: "How did we do?" on closed requests in `/frontdoor` (rating 1–5, "did you have to repeat yourself?", comment). Results are on the dashboard.

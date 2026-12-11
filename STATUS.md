@@ -1,6 +1,6 @@
 # STATUS
 
-**Last updated:** 11 Dec 2026, 12:10 UK time
+**Last updated:** 11 Dec 2026, 12:26 UK time
 **Current phase:** Phases 0–5 complete: **demo-ready**. See DEMO_RUNBOOK.md. **Deadline 14:30**: stretch phases 6–10 are dropped.
 
 ## What's working now
@@ -13,7 +13,7 @@
 - Backup: `backups/one-front-door-final.xml` (update set export).
 
 ## Doing next
-- Stretch: **Phase 6 done** as the staff portal `/fdstaff`. **Phase 7 blocked** (VA topic creation needs the full Virtual Agent licence). Phase 8 dashboard is owned by another agent. Next: Phase 10 survey if time allows. Build hard stop 13:45, then reset, backup and commit.
+- Stretch: **Phases 6, 8 and 10 done** (staff portal `/fdstaff`, impact dashboard, satisfaction survey). **Phase 7 blocked** (VA licence). Phase 9 (NLU) not attempted: it needs the same inactive NLU/VA plugins. Before the demo: run *OFD Reset demo*.
 
 ## Blockers / questions for the team
 1. ~~Anthropic credential~~: done (the team created it at about 11:45, and Claude triage is live).
