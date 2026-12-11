@@ -303,3 +303,5 @@ Workspace Builder (`/now/build/workspaces`) renders blank and `/home` says "Work
 - frank.finance: the queue showed 2 Finance cases (P2 first). On SC0001050 I assigned it to Frank (→ WIP) and replied (response SLA completed). I handed off to Careers with a reason, which created SC0001052; the passport was copied and the student was told.
 - carl.careers: his queue shows **only** SC0001052, with "Handed off by Finance: …". *Mark our part done* → Closed Complete.
 - aisha.khan (student) on `/fdstaff` gets a 404 "Not Found" (page role).
+
+**Backup:** update set v1.0.6, 384 updates, exported to `backups/one-front-door-final.xml` (it replaces v1.0.5). The credential sys_id is redacted and the secret scan is clean. Two stale Publish dialogs left empty "in progress" update sets, which I set to *Ignore*. A fresh dialog published fine.
