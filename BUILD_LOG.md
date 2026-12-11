@@ -42,7 +42,7 @@ All times are UK time (the instance clock is UTC, which matches UK time in Decem
 
 ---
 
-## Phase 1: Triage engine (11 Dec 2026, 11:20–12:15)
+## Phase 1: Triage engine (11 Dec 2026, 11:05–11:15)
 
 ### What was built
 | Item | Where |
@@ -94,4 +94,4 @@ These need the `Anthropic Triage` credential sys_id from the team. When it arriv
 - Crisis always adds Wellbeing.
 
 ### Backup
-- 12:10: published the app to update set "One Front Door" (162 items) and exported it as XML → `backups/one-front-door-phase1.xml` in this repo. It contains no credentials. The only `api_key` matches are the code that reads the credential at runtime.
+- 11:10: published the app to update set "One Front Door" (162 items) and exported it as XML → `backups/one-front-door-phase1.xml` in this repo. It contains no credentials. The only `api_key` matches are the code that reads the credential at runtime.

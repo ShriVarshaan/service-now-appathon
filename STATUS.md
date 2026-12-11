@@ -1,6 +1,6 @@
 # STATUS
 
-**Last updated:** 11 Dec 2026, 12:15 UK time
+**Last updated:** 11 Dec 2026, 11:15 UK time
 **Current phase:** Phase 2: Routing and staff classic UI (Phase 1 complete)
 
 ## What's working now
