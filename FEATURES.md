@@ -47,8 +47,11 @@ Legend: ✅ demo-ready · 🟡 works with caveats · ❌ not built yet
 - ✅ Claude triage from the portal (system-context Script Action, falls back to rules)
 
 ## Demo hardening (Phase 5)
-- ❌ Demo script run 3× (once rules-only)
-- ❌ DEMO_RUNBOOK.md
+- ✅ Three rehearsals (rules-only, crisis + staff, live Claude + hand-off)
+- ✅ Staff can comment and add work notes (field ACLs)
+- ✅ First staff reply moves the case to "Working on it"
+- ✅ DEMO_RUNBOOK.md with recovery steps
+- ✅ Reset demo tested from the Fix Script UI
 
 ## Stretch
 - ❌ Phase 6: Student Support Workspace

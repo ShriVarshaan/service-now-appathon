@@ -237,3 +237,27 @@ All test cases were deleted afterwards (12 cases plus their task SLAs; everythin
 
 ### Backup
 - 11:48: published update set v1.0.4 (355 updates, including the portal, widgets, Script Action and KB) and exported it to `backups/one-front-door-phase4.xml`. Secret scan: only the code that reads the credential matches. The credential's sys_id, held in a property value, was replaced with `REDACTED-set-on-instance` in the exported file.
+
+---
+
+## Phase 5: Demo hardening and runbook (11 Dec 2026, 11:50–11:55)
+
+### Fixed during rehearsal
+- **Staff couldn't comment** (demo-breaking). As wendy.wellbeing, the Additional comments and Work notes fields were hidden. ACL precedence checks `task.comments` (which requires itil) before `x_cdltd_frontdoor_student_case.*`. I added field ACLs for `student_case.comments` and `student_case.work_notes` (read and write), cloned from the agent ACLs. Wendy can now post. 4 new ACLs, all in app scope.
+- **New business rule "OFD Staff reply starts work"**: the first staff comment on an Open child moves it to Work in Progress. The student then sees "Working on it" instead of "Received", and the response SLA stops. Tested: SC0001036 went from state 1 to 2 when wendy.wellbeing commented.
+
+### Demo runs
+1. **Rules only** (Aisha, before Claude was live), Phase 4: 3 teams, case, routing, reply.
+2. **Crisis + staff** (Aisha's crisis message, then wendy.wellbeing in the classic UI): crisis panel, P1 Wellbeing case and `[CRISIS]` email. Wendy's comment appeared in the portal timeline as "Wellbeing", and the child link redirected to the parent request.
+3. **Full live-Claude rehearsal** (Aisha, then frank.finance):
+   - "Here's what we understood" showed Claude's summary and three tailored needs. Screenshot: `screenshots/portal-understood-claude.png`.
+   - Sent as SC0001041, which produced 3 children.
+   - Frank opened the Finance child SC0001043, set Hand off to Careers with a reason, and clicked **Hand off to another department**. The banner read "Handed off. SC0001045 was created for the other team with the full passport…". Sibling cases went from 2 to 3.
+4. **KB deflection** (Priya) and **live Claude** (Sam), Phase 4.
+
+### Reset
+I ran Fix Script **OFD Reset demo** from its form (Run Fix Script → Proceed) in app scope, as a presenter would. Log: "OFD reset: deleted 13 cases and 5 intakes". The 13 seed case records and their SLAs remain, with 0 orphan SLAs. The instance is clean for the live demo.
+
+### Deliverables
+- `DEMO_RUNBOOK.md`: URLs, personas, a 10-minute pre-flight, a 5-minute script, and a failure/recovery table.
+- Final backup: update set v1.0.5, 365 updates, exported to `backups/one-front-door-final.xml`. The secret scan is clean, and the credential's sys_id is redacted.
